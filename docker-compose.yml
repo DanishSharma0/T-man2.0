@@ -1,0 +1,46 @@
+services:
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: tman_backend
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/tman_db
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+    networks:
+      - tman_net
+
+  mongo:
+    image: mongo:6
+    container_name: tman_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - tman_net
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: http://localhost:5000
+    container_name: tman_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - tman_net
+
+networks:
+  tman_net:
+    driver: bridge
+
+volumes:
+  mongo_data:

@@ -1,0 +1,19 @@
+# Render Deployment Configuration
+
+services:
+  - type: web
+    name: t-man-backend
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./server/Dockerfile
+    autoDeploy: true
+    buildCommand: ""
+    startCommand: "node server.js"
+    envVars:
+      - key: MONGO_URI
+        value: "<YOUR_MONGODB_URI>"
+      - key: JWT_SECRET
+        value: "<YOUR_JWT_SECRET>"
+      - key: PORT
+        value: "5000"

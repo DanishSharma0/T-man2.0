@@ -136,7 +136,8 @@ export default function Dashboard(){
     ]);
 
     // Socket for realtime updates (heavily debounced to prevent lag)
-    const socket = io('http://localhost:5000', { reconnection: true, reconnectionDelay: 1000 });
+    const socketBase = import.meta.env.VITE_SOCKET_BASE || import.meta.env.VITE_API_BASE || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000')
+    const socket = io(socketBase, { reconnection: true, reconnectionDelay: 1000 });
     let updateTimeout;
     
     socket.on('connect', () => console.log('socket connected'));

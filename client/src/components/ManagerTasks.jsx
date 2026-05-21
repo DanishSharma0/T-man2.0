@@ -91,7 +91,8 @@ export default function ManagerTasks(){
     fetchData();
 
     // socket notifications toast
-    const socket = io('http://localhost:5000');
+    const socketBase = import.meta.env.VITE_SOCKET_BASE || import.meta.env.VITE_API_BASE || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000')
+    const socket = io(socketBase);
     socket.on('taskUpdated', payload => {
       toast.info(payload.title ? `Task updated: ${payload.title}` : 'A task changed');
       fetchData();
